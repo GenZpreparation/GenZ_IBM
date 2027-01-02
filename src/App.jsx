@@ -2,10 +2,11 @@ import { useState } from 'react';
 import { useTheme } from './providers/ThemeContext';
 import { Navbar } from './components/Navbar';
 import { IBMOptions } from './pages/IBM/IBMOptions';
+import { DigitChallenge } from './pages/DigitChallenge/DigitChallenge';
 
 export default function App() {
   const { C } = useTheme();
-  const [page, setPage] = useState('ibm'); // 'home' | 'ibm'
+  const [page, setPage] = useState('ibm'); // 'home' | 'ibm' | 'digit-challenge'
 
   return (
     <div style={{ minHeight: '100vh', background: C.bg, color: C.text, paddingTop: 76 }}>
@@ -13,6 +14,8 @@ export default function App() {
 
       {page === 'ibm' ? (
         <IBMOptions setPage={setPage} onBack={() => setPage('home')} />
+      ) : page === 'digit-challenge' ? (
+        <DigitChallenge onBack={() => setPage('home')} />
       ) : (
         <div style={{ maxWidth: 960, margin: '48px auto', padding: '0 16px', textAlign: 'center' }}>
           <h1 style={{ fontSize: 'clamp(22px, 3.5vw, 32px)', fontWeight: 800, color: C.navy, marginBottom: 10 }}>

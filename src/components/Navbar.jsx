@@ -161,6 +161,7 @@ export function Navbar({ page, setPage }) {
 
   const isHomeActive = page === 'home';
   const isPlacementActive = page === 'ibm';
+  const isPracticeActive = page === 'digit-challenge';
 
   return (
     <>
@@ -493,7 +494,7 @@ export function Navbar({ page, setPage }) {
                   setPlacementDropdownOpen(false);
                   setMoreDropdownOpen(false);
                 }}
-                className="floating-nav-link-btn"
+                className={`floating-nav-link-btn ${isPracticeActive || practiceDropdownOpen ? 'is-active' : ''}`}
               >
                 <BookOpenIcon size={14} color="currentColor" />
                 <span>Practice</span>
@@ -526,6 +527,32 @@ export function Navbar({ page, setPage }) {
                       </div>
                     );
                   })}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setPage('digit-challenge');
+                      setPracticeDropdownOpen(false);
+                    }}
+                    style={{
+                      width: '100%',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: 10,
+                      padding: '8px 10px',
+                      border: 'none',
+                      borderRadius: 10,
+                      background: isPracticeActive ? (isDark ? 'rgba(249,115,22,0.16)' : '#fff7ed') : 'transparent',
+                      color: C.navy,
+                      textAlign: 'left',
+                      cursor: 'pointer',
+                    }}
+                  >
+                    <span style={{ width: 15, textAlign: 'center', color: C.brand }}>⚡</span>
+                    <span>
+                      <span style={{ display: 'block', fontSize: 13, fontWeight: 700 }}>Digit Challenge</span>
+                      <span style={{ display: 'block', fontSize: 11, color: C.textMut }}>Timed arithmetic puzzle sprint</span>
+                    </span>
+                  </button>
                 </div>
               )}
             </div>
@@ -767,6 +794,26 @@ export function Navbar({ page, setPage }) {
           >
             <span>Placement Track → IBM</span>
             <span style={{ fontSize: 10, fontWeight: 800, color: '#10b981' }}>LIVE</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setPage('digit-challenge');
+              setMobileMenuOpen(false);
+            }}
+            style={{
+              textAlign: 'left',
+              padding: '9px 12px',
+              borderRadius: 9,
+              border: 'none',
+              background: page === 'digit-challenge' ? (isDark ? 'rgba(249,115,22,0.16)' : '#fff7ed') : 'transparent',
+              color: C.navy,
+              fontWeight: 700,
+              fontSize: 13.5,
+              cursor: 'pointer',
+            }}
+          >
+            Practice → Digit Challenge
           </button>
         </div>
       )}
