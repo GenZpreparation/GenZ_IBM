@@ -10,6 +10,7 @@ npm run dev
 
 ## Where to Work
 - Open **Placement → IBM** in the navbar (`src/pages/IBM/IBMOptions.jsx`).
+- Open **Practice → Digit Challenge** in the navbar to play the timed arithmetic sprint (`src/pages/DigitChallenge/DigitChallenge.jsx`).
 - Add IBM round cards, assessment workspaces, and question data inside `src/pages/IBM/`.
 - Use `useTheme()` from `../../providers/ThemeContext` so Light/Dark mode works automatically.
 
